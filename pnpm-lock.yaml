@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@aws-sdk/client-dynamodb':
+        specifier: ^3.1033.0
+        version: 3.1033.0
+      '@aws-sdk/lib-dynamodb':
+        specifier: ^3.1033.0
+        version: 3.1033.0(@aws-sdk/client-dynamodb@3.1033.0)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -33,8 +39,8 @@ importers:
         specifier: ^4.3.0
         version: 4.3.0(@types/node@20.19.39)(typescript@5.9.3)
       sst:
-        specifier: 4.9.1
-        version: 4.9.1
+        specifier: 4.6.9
+        version: 4.6.9
       tailwind-merge:
         specifier: ^3.5.0
         version: 3.5.0
@@ -73,10 +79,6 @@ packages:
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
     engines: {node: '>=10'}
 
-  '@aws-crypto/crc32@5.2.0':
-    resolution: {integrity: sha512-nLbCWqQNgUiwwtFsen1AdzAtvuLRsQS8rYgMuxCrdKf9kOssamGLuPwyTY9wyYblNr9+1XM8v6zoDTPPSIeANg==}
-    engines: {node: '>=16.0.0'}
-
   '@aws-crypto/sha256-browser@5.2.0':
     resolution: {integrity: sha512-AXfN/lGotSQwu6HNcEsIASo7kWXZ5HYWvfOmSNKDsEqC4OashTp8alTmaz+F7TC2L083SFv5RdB+qU3Vs1kZqw==}
 
@@ -90,8 +92,8 @@ packages:
   '@aws-crypto/util@5.2.0':
     resolution: {integrity: sha512-4RkU9EsI6ZpBve5fseQlGNUWKMa1RLPQ1dnjnQoe07ldfIzcsGb5hC5W0Dm7u423KWzawlrpbjXBrXCEv9zazQ==}
 
-  '@aws-sdk/client-lambda@3.1033.0':
-    resolution: {integrity: sha512-DiAI5SDIwyCCkcLvcSPyUhAkt0ax2HHsoofu6sGTqX9q0gHcls38Pu1EXJsIe00fJHaqdlWwyGL0z8Lobj9krw==}
+  '@aws-sdk/client-dynamodb@3.1033.0':
+    resolution: {integrity: sha512-cVKiF4sQ+4fTyZGOBBgEcuSRgryJkXGli5XmIJ/IsPGVjnNYOJDSxnXvRnW14zBEBaq6Q6ZQppwNtiFPVNHiNQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/core@3.974.2':
@@ -128,6 +130,24 @@ packages:
 
   '@aws-sdk/credential-provider-web-identity@3.972.32':
     resolution: {integrity: sha512-Z0Y0LDaqyQDznlmr9gv6n4+eWKKWNgmi9j5L6RENr6wyOCguhO8FRPmqDbVLSw0DPdMqICKnA3PurJiS8bD6Cw==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/dynamodb-codec@3.973.2':
+    resolution: {integrity: sha512-CEinPow54jr1y4bvhdyRDR0uM+t8J+27U1jh5lOm2shXVBrx9W1SHVCklxZ0oaWXiSJcYil1G8RTBYj4OGHn8A==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/endpoint-cache@3.972.5':
+    resolution: {integrity: sha512-itVdge0NozgtgmtbZ25FVwWU3vGlE7x7feE/aOEJNkQfEpbkrF8Rj1QmnK+2blFfYE1xWt/iU+6/jUp/pv1+MA==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/lib-dynamodb@3.1033.0':
+    resolution: {integrity: sha512-S9a3Rv2SM0575PTtypBCKleTLuRPLNb7TXQ+nkee1dDMhwm2OpkQ9OS7duSq18kFHKytwShPSJPwOmJakzh3Bg==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@aws-sdk/client-dynamodb': ^3.1033.0
+
+  '@aws-sdk/middleware-endpoint-discovery@3.972.11':
+    resolution: {integrity: sha512-vXARCZVFQHdsd6qPPZyC/hh+5x2XsCYKqUQDCqnUlpGpChMpDojOOacQWdLJ+FFXKN8X3cmLOGrtgx/zysCKqQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/middleware-host-header@3.972.10':
@@ -174,6 +194,12 @@ packages:
     resolution: {integrity: sha512-HzSD8PMFrvgi2Kserxuff5VitNq2sgf3w9qxmskKDiDTThWfVteJxuCS9JXiPIPtmCrp+7N9asfIaVhBFORllA==}
     engines: {node: '>=20.0.0'}
 
+  '@aws-sdk/util-dynamodb@3.996.2':
+    resolution: {integrity: sha512-ddpwaZmjBzcApYN7lgtAXjk+u+GO8fiPsxzuc59UqP+zqdxI1gsenPvkyiHiF9LnYnyRGijz6oN2JylnN561qQ==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@aws-sdk/client-dynamodb': ^3.1003.0
+
   '@aws-sdk/util-endpoints@3.996.7':
     resolution: {integrity: sha512-ty4LQxN1QC+YhUP28NfEgZDEGXkyqOQy+BDriBozqHsrYO4JMgiPhfizqOGF7P+euBTZ5Ez6SKlLAMCLo8tzmw==}
     engines: {node: '>=20.0.0'}
@@ -197,10 +223,6 @@ packages:
   '@aws-sdk/xml-builder@3.972.18':
     resolution: {integrity: sha512-BMDNVG1ETXRhl1tnisQiYBef3RShJ1kfZA7x7afivTFMLirfHNTb6U71K569HNXhSXbQZsweHvSDZ6euBw8hPA==}
     engines: {node: '>=20.0.0'}
-
-  '@aws/durable-execution-sdk-js@1.0.2':
-    resolution: {integrity: sha512-KIYBVqV9gArkWdPEDYOjJqLlO+NecmCXOXadNBlOspJTmqztwuiyb6aZc468bYWSGuL4Me/gyTIK97ubkwFNCw==}
-    engines: {node: '>=22'}
 
   '@aws/lambda-invoke-store@0.2.4':
     resolution: {integrity: sha512-iY8yvjE0y651BixKNPgmv1WrQc+GZ142sb0z4gYnChDDY2YqI4P/jsSopBWrKfAt7LOJAkOXt7rC/hms+WclQQ==}
@@ -1458,26 +1480,6 @@ packages:
 
   '@smithy/credential-provider-imds@4.2.14':
     resolution: {integrity: sha512-Au28zBN48ZAoXdooGUHemuVBrkE+Ie6RPmGNIAJsFqj33Vhb6xAgRifUydZ2aY+M+KaMAETAlKk5NC5h1G7wpg==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/eventstream-codec@4.2.14':
-    resolution: {integrity: sha512-erZq0nOIpzfeZdCyzZjdJb4nVSKLUmSkaQUVkRGQTXs30gyUGeKnrYEg+Xe1W5gE3aReS7IgsvANwVPxSzY6Pw==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/eventstream-serde-browser@4.2.14':
-    resolution: {integrity: sha512-8IelTCtTctWRbb+0Dcy+C0aICh1qa0qWXqgjcXDmMuCvPJRnv26hiDZoAau2ILOniki65mCPKqOQs/BaWvO4CQ==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/eventstream-serde-config-resolver@4.3.14':
-    resolution: {integrity: sha512-sqHiHpYRYo3FJlaIxD1J8PhbcmJAm7IuM16mVnwSkCToD7g00IBZzKuiLNMGmftULmEUX6/UAz8/NN5uMP8bVA==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/eventstream-serde-node@4.2.14':
-    resolution: {integrity: sha512-Ht/8BuGlKfFTy0H3+8eEu0vdpwGztCnaLLXtpXNdQqiR7Hj4vFScU3T436vRAjATglOIPjJXronY+1WxxNLSiw==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/eventstream-serde-universal@4.2.14':
-    resolution: {integrity: sha512-lWyt4T2XQZUZgK3tQ3Wn0w3XBvZsK/vjTuJl6bXbnGZBHH0ZUSONTYiK9TgjTTzU54xQr3DRFwpjmhp0oLm3gg==}
     engines: {node: '>=18.0.0'}
 
   '@smithy/fetch-http-handler@5.3.17':
@@ -3238,6 +3240,9 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
+  mnemonist@0.38.3:
+    resolution: {integrity: sha512-2K9QYubXx/NAjv4VLq1d1Ly8pWNC5L3BrixtdkyTegXWJIqY+zLNDhhX/A+ZwWt70tB1S8H4BE8FLYEFyNoOBw==}
+
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
@@ -3356,6 +3361,9 @@ packages:
   object.values@1.2.1:
     resolution: {integrity: sha512-gXah6aZrcUxjWg2zR2MwouP2eHlCBzdV4pygudehaKXSGW4v2AsRQUK+lwwXhii6KFZcunEnmSUoYp5CXibxtA==}
     engines: {node: '>= 0.4'}
+
+  obliterator@1.6.1:
+    resolution: {integrity: sha512-9WXswnqINnnhOG/5SLimUlzuU1hFJUc8zkwyD59Sd+dPOMf05PmnYG/d6Q7HZ+KmgkZJa1PxRso6QdM3sTNHig==}
 
   oidc-token-hash@5.2.0:
     resolution: {integrity: sha512-6gj2m8cJZ+iSW8bm0FXdGF0YhIQbKrfP4yWTNzxc31U6MOjfEmB1rHvlYvxI1B7t7BCi1F2vYTT6YhtQRG4hxw==}
@@ -3735,48 +3743,48 @@ packages:
     resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
     engines: {node: '>=0.10.0'}
 
-  sst-darwin-arm64@4.9.1:
-    resolution: {integrity: sha512-znAlgyaELVMaqyjYBIy+lkeFrSfU2weAnnVE+ICW0QHVzfGTvk3/qltsa81T/4BJv6wR7JlLq6YLT9HzsdtcEA==}
+  sst-darwin-arm64@4.6.9:
+    resolution: {integrity: sha512-ygABeUAWd9q/3ilMu05VISrqiugkHLLwBlAajHuZGADa9mOGT/idTNqVg7jFqpc9qvdBAkDyMfFQUKrPOl5Y9A==}
     cpu: [arm64]
     os: [darwin]
 
-  sst-darwin-x64@4.9.1:
-    resolution: {integrity: sha512-y9azHZo/2PFEwHZdnmAWHAVJ/3a9SvhLJ7/ekbSD6LfV962Hfj2kB3XemELAE4ZHXpqL0gFzgqyMEQ4MX9L6mQ==}
+  sst-darwin-x64@4.6.9:
+    resolution: {integrity: sha512-Hizr026GlJJDInbe1rzXdZoPjP2wUkAu4BzsScHSVjcnKvP5kYbKvKFaRfPbLN777KYoPxJecG1yai59BPeZWw==}
     cpu: [x64]
     os: [darwin]
 
-  sst-linux-arm64@4.9.1:
-    resolution: {integrity: sha512-c+EO/bIAwY65g8zHm+CmT6tvW2c8eyXxJ4IaRtgCzhBtRzb68iydUW7qlBHXeBXyj18LeNcSEar4W7ABetS8PA==}
+  sst-linux-arm64@4.6.9:
+    resolution: {integrity: sha512-Sw58H0kKlE6oEa7RitcbmP6vB8MuR29YJDX3YuTfXs13bveTywdAsAew4ojKFzh0Izg3k+RyFq0TmDmPAv9mTQ==}
     cpu: [arm64]
     os: [linux]
 
-  sst-linux-x64@4.9.1:
-    resolution: {integrity: sha512-AL8SlbBTD3OBWrtV1VeKzv+ABJDi4fr8LwgO0WlAB4tnJWuskITYcaytrvQ9Vvxt/eeWs+FMmIyfe3rhlIpssw==}
+  sst-linux-x64@4.6.9:
+    resolution: {integrity: sha512-K+DaDLp6G3WAkJ9MTB1ZoMCCLdg03q9mswbrFKpnpeA/16ARLU5/oKs+Rl1EicTx6TVEQD4XREs5w1ZtoXv7Iw==}
     cpu: [x64]
     os: [linux]
 
-  sst-linux-x86@4.9.1:
-    resolution: {integrity: sha512-mSbSsl4cAD+IC0v53HwotXoU3OSb9VKKKyslxPxDJ88jlIWzdpL/aoT3MonDde65amv7jI74iYsb3C8JmG4coA==}
+  sst-linux-x86@4.6.9:
+    resolution: {integrity: sha512-YiyqnDJom1o6+ASLrMLUKSLjp3RHy9dATeUNtl5gQ3Vdp4cFPm6Pc5fqpM/4LpRyZpO2k9BOFPqFOguDVrp6JA==}
     cpu: [x86]
     os: [linux]
 
-  sst-win32-arm64@4.9.1:
-    resolution: {integrity: sha512-3hq7Msx7fiL08p6t+VSlSrcxuqiQM7ZultETRJxq5wb9c9OqrjJ+rZZ7HmaeAXwsWAyCUDGHCMrAOs7rVcwhyg==}
+  sst-win32-arm64@4.6.9:
+    resolution: {integrity: sha512-mrWzF59y9M6ROOGcRmXzSZ9TXFh3MHShZTeL6FQlch4nH2gdZWgGYL5mPYbXdR0bskJp2sY8xgNKYEajJSRr7g==}
     cpu: [arm64]
     os: [win32]
 
-  sst-win32-x64@4.9.1:
-    resolution: {integrity: sha512-sgAg75sBnIg8AC6QhGrlKZkAZHxJoOefPATg4FMdVgPpO5KUJl2MgUWqqvyCYgwzrfEa6aHmCKHCXt3RcD5DgA==}
+  sst-win32-x64@4.6.9:
+    resolution: {integrity: sha512-3CyUYdvaXCFKxlTLJooHp9V9iXK/g6TQCVT5JhObe5vQd/iwJ45Q+WavhZ0XlXxWF5lcO1GrdG7wyLsg/gvXhA==}
     cpu: [x64]
     os: [win32]
 
-  sst-win32-x86@4.9.1:
-    resolution: {integrity: sha512-wSCc360kpaSVA9XlWVXPeD7Ugjk8iayvsMMObZNSFDUvVz54yQK9/4eeYq5QN5GtHdEi7RU9AuxZ3A4kR4Jvlw==}
+  sst-win32-x86@4.6.9:
+    resolution: {integrity: sha512-PbKidjF8ybSH/1+NAYrzB78G3lbjFsSgGHRXJYrKSlJ2q9tbpDmNZPbhxteGwGkgkgSrtC2WtncPw1aSyV5PfA==}
     cpu: [x86]
     os: [win32]
 
-  sst@4.9.1:
-    resolution: {integrity: sha512-IC4gxfeyWTOejY2+IyApJEHjfx93A5X2TGX5FTmI5y3rpbTDXTGDQGDCGaU8KRPpVfDqq8DU0H8Jry7K0MgvKw==}
+  sst@4.6.9:
+    resolution: {integrity: sha512-vfR3jHAG8ZUR3ledCucuCZtxbYC2G68BpJwAXnx9ElCPAIzUcyT5bNjuaHQ9/oax+vD7VFjl3OVlHb9TUqHURg==}
     hasBin: true
 
   stable-hash@0.0.5:
@@ -4148,12 +4156,6 @@ snapshots:
 
   '@alloc/quick-lru@5.2.0': {}
 
-  '@aws-crypto/crc32@5.2.0':
-    dependencies:
-      '@aws-crypto/util': 5.2.0
-      '@aws-sdk/types': 3.973.8
-      tslib: 2.8.1
-
   '@aws-crypto/sha256-browser@5.2.0':
     dependencies:
       '@aws-crypto/sha256-js': 5.2.0
@@ -4180,12 +4182,14 @@ snapshots:
       '@smithy/util-utf8': 2.3.0
       tslib: 2.8.1
 
-  '@aws-sdk/client-lambda@3.1033.0':
+  '@aws-sdk/client-dynamodb@3.1033.0':
     dependencies:
       '@aws-crypto/sha256-browser': 5.2.0
       '@aws-crypto/sha256-js': 5.2.0
       '@aws-sdk/core': 3.974.2
       '@aws-sdk/credential-provider-node': 3.972.33
+      '@aws-sdk/dynamodb-codec': 3.973.2
+      '@aws-sdk/middleware-endpoint-discovery': 3.972.11
       '@aws-sdk/middleware-host-header': 3.972.10
       '@aws-sdk/middleware-logger': 3.972.10
       '@aws-sdk/middleware-recursion-detection': 3.972.11
@@ -4197,9 +4201,6 @@ snapshots:
       '@aws-sdk/util-user-agent-node': 3.973.18
       '@smithy/config-resolver': 4.4.17
       '@smithy/core': 3.23.16
-      '@smithy/eventstream-serde-browser': 4.2.14
-      '@smithy/eventstream-serde-config-resolver': 4.3.14
-      '@smithy/eventstream-serde-node': 4.2.14
       '@smithy/fetch-http-handler': 5.3.17
       '@smithy/hash-node': 4.2.14
       '@smithy/invalid-dependency': 4.2.14
@@ -4222,7 +4223,6 @@ snapshots:
       '@smithy/util-endpoints': 3.4.2
       '@smithy/util-middleware': 4.2.14
       '@smithy/util-retry': 4.3.3
-      '@smithy/util-stream': 4.5.24
       '@smithy/util-utf8': 4.2.2
       '@smithy/util-waiter': 4.2.16
       tslib: 2.8.1
@@ -4348,6 +4348,38 @@ snapshots:
       tslib: 2.8.1
     transitivePeerDependencies:
       - aws-crt
+
+  '@aws-sdk/dynamodb-codec@3.973.2':
+    dependencies:
+      '@aws-sdk/core': 3.974.2
+      '@smithy/core': 3.23.16
+      '@smithy/types': 4.14.1
+      '@smithy/util-base64': 4.3.2
+      tslib: 2.8.1
+
+  '@aws-sdk/endpoint-cache@3.972.5':
+    dependencies:
+      mnemonist: 0.38.3
+      tslib: 2.8.1
+
+  '@aws-sdk/lib-dynamodb@3.1033.0(@aws-sdk/client-dynamodb@3.1033.0)':
+    dependencies:
+      '@aws-sdk/client-dynamodb': 3.1033.0
+      '@aws-sdk/core': 3.974.2
+      '@aws-sdk/util-dynamodb': 3.996.2(@aws-sdk/client-dynamodb@3.1033.0)
+      '@smithy/core': 3.23.16
+      '@smithy/smithy-client': 4.12.12
+      '@smithy/types': 4.14.1
+      tslib: 2.8.1
+
+  '@aws-sdk/middleware-endpoint-discovery@3.972.11':
+    dependencies:
+      '@aws-sdk/endpoint-cache': 3.972.5
+      '@aws-sdk/types': 3.973.8
+      '@smithy/node-config-provider': 4.3.14
+      '@smithy/protocol-http': 5.3.14
+      '@smithy/types': 4.14.1
+      tslib: 2.8.1
 
   '@aws-sdk/middleware-host-header@3.972.10':
     dependencies:
@@ -4480,6 +4512,11 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
+  '@aws-sdk/util-dynamodb@3.996.2(@aws-sdk/client-dynamodb@3.1033.0)':
+    dependencies:
+      '@aws-sdk/client-dynamodb': 3.1033.0
+      tslib: 2.8.1
+
   '@aws-sdk/util-endpoints@3.996.7':
     dependencies:
       '@aws-sdk/types': 3.973.8
@@ -4513,12 +4550,6 @@ snapshots:
       '@smithy/types': 4.14.1
       fast-xml-parser: 5.5.8
       tslib: 2.8.1
-
-  '@aws/durable-execution-sdk-js@1.0.2':
-    dependencies:
-      '@aws-sdk/client-lambda': 3.1033.0
-    transitivePeerDependencies:
-      - aws-crt
 
   '@aws/lambda-invoke-store@0.2.4': {}
 
@@ -5844,36 +5875,6 @@ snapshots:
       '@smithy/property-provider': 4.2.14
       '@smithy/types': 4.14.1
       '@smithy/url-parser': 4.2.14
-      tslib: 2.8.1
-
-  '@smithy/eventstream-codec@4.2.14':
-    dependencies:
-      '@aws-crypto/crc32': 5.2.0
-      '@smithy/types': 4.14.1
-      '@smithy/util-hex-encoding': 4.2.2
-      tslib: 2.8.1
-
-  '@smithy/eventstream-serde-browser@4.2.14':
-    dependencies:
-      '@smithy/eventstream-serde-universal': 4.2.14
-      '@smithy/types': 4.14.1
-      tslib: 2.8.1
-
-  '@smithy/eventstream-serde-config-resolver@4.3.14':
-    dependencies:
-      '@smithy/types': 4.14.1
-      tslib: 2.8.1
-
-  '@smithy/eventstream-serde-node@4.2.14':
-    dependencies:
-      '@smithy/eventstream-serde-universal': 4.2.14
-      '@smithy/types': 4.14.1
-      tslib: 2.8.1
-
-  '@smithy/eventstream-serde-universal@4.2.14':
-    dependencies:
-      '@smithy/eventstream-codec': 4.2.14
-      '@smithy/types': 4.14.1
       tslib: 2.8.1
 
   '@smithy/fetch-http-handler@5.3.17':
@@ -7778,6 +7779,10 @@ snapshots:
 
   minimist@1.2.8: {}
 
+  mnemonist@0.38.3:
+    dependencies:
+      obliterator: 1.6.1
+
   ms@2.1.3: {}
 
   msw@2.13.4(@types/node@20.19.39)(typescript@5.9.3):
@@ -7910,6 +7915,8 @@ snapshots:
       call-bound: 1.0.4
       define-properties: 1.2.1
       es-object-atoms: 1.1.1
+
+  obliterator@1.6.1: {}
 
   oidc-token-hash@5.2.0: {}
 
@@ -8447,47 +8454,44 @@ snapshots:
 
   source-map@0.6.1: {}
 
-  sst-darwin-arm64@4.9.1:
+  sst-darwin-arm64@4.6.9:
     optional: true
 
-  sst-darwin-x64@4.9.1:
+  sst-darwin-x64@4.6.9:
     optional: true
 
-  sst-linux-arm64@4.9.1:
+  sst-linux-arm64@4.6.9:
     optional: true
 
-  sst-linux-x64@4.9.1:
+  sst-linux-x64@4.6.9:
     optional: true
 
-  sst-linux-x86@4.9.1:
+  sst-linux-x86@4.6.9:
     optional: true
 
-  sst-win32-arm64@4.9.1:
+  sst-win32-arm64@4.6.9:
     optional: true
 
-  sst-win32-x64@4.9.1:
+  sst-win32-x64@4.6.9:
     optional: true
 
-  sst-win32-x86@4.9.1:
+  sst-win32-x86@4.6.9:
     optional: true
 
-  sst@4.9.1:
+  sst@4.6.9:
     dependencies:
-      '@aws/durable-execution-sdk-js': 1.0.2
       aws4fetch: 1.0.18
       jose: 5.2.3
       openid-client: 5.6.4
     optionalDependencies:
-      sst-darwin-arm64: 4.9.1
-      sst-darwin-x64: 4.9.1
-      sst-linux-arm64: 4.9.1
-      sst-linux-x64: 4.9.1
-      sst-linux-x86: 4.9.1
-      sst-win32-arm64: 4.9.1
-      sst-win32-x64: 4.9.1
-      sst-win32-x86: 4.9.1
-    transitivePeerDependencies:
-      - aws-crt
+      sst-darwin-arm64: 4.6.9
+      sst-darwin-x64: 4.6.9
+      sst-linux-arm64: 4.6.9
+      sst-linux-x64: 4.6.9
+      sst-linux-x86: 4.6.9
+      sst-win32-arm64: 4.6.9
+      sst-win32-x64: 4.6.9
+      sst-win32-x86: 4.6.9
 
   stable-hash@0.0.5: {}
 
