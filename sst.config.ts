@@ -1,6 +1,5 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./.sst/platform/config.d.ts" />
-
 export default $config({
   app(input) {
     return {
@@ -11,6 +10,7 @@ export default $config({
         aws: {
           profile: "amanbrar-dev", // Using your brand new AWS SSO profile!
         },
+        cloudflare: "6.14.0",
       },
     };
   },
@@ -29,10 +29,13 @@ export default $config({
         },
       },
     });
-
     // 2. Deploy Next.js and magically link the Database to it
     const site = new sst.aws.Nextjs("MyWeb", {
       link: [table], // This line grants your Next.js app secure access to the DB!
+      domain: {
+        name: "amanbrar.pro", // <-- Replace with your actual domain
+        dns: sst.cloudflare.dns(),
+      },
     });
   },
 });
